@@ -1,0 +1,11 @@
+{
+  "mass_kg": 1.5,
+  "gravity_mps2": 9.80665,
+  "arm_length_m": 0.225,
+  "inertia_diag_kgm2": [0.029, 0.029, 0.055],
+  "thrust_coeff": 1.1e-5,
+  "drag_coeff": 1.8e-7,
+  "motor_time_constant_s": 0.02,
+  "min_motor_speed_radps": 0.0,
+  "max_motor_speed_radps": 1200.0
+}

@@ -1,0 +1,32 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# Compiled objects & libraries
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Simulation logs & generated plots
+logs/
+*.csv
+*.png
+!docs/*.png
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
