@@ -36,6 +36,7 @@ endif()
 # --- Core module: uav_common ---
 add_library(uav_common
   src/common/types.cpp
+  src/common/quaternion.cpp
 )
 add_library(uav_gnc::common ALIAS uav_common)
 

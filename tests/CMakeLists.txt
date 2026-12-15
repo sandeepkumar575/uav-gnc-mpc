@@ -13,15 +13,17 @@ endif()
 
 include(GoogleTest)
 
-add_executable(test_smoke
-  test_smoke.cpp
-)
+function(add_uav_test target_name source_file)
+  add_executable(${target_name} ${source_file})
+  target_link_libraries(${target_name}
+    PRIVATE
+      uav_gnc::common
+      GTest::gtest_main
+      uav_project_warnings
+  )
+  gtest_discover_tests(${target_name})
+endfunction()
 
-target_link_libraries(test_smoke
-  PRIVATE
-    uav_gnc::common
-    GTest::gtest_main
-    uav_project_warnings
-)
-
-gtest_discover_tests(test_smoke)
+add_uav_test(test_smoke test_smoke.cpp)
+add_uav_test(test_quaternion test_quaternion.cpp)
+add_uav_test(test_rk4 test_rk4.cpp)
