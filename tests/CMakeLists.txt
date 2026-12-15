@@ -17,7 +17,7 @@ function(add_uav_test target_name source_file)
   add_executable(${target_name} ${source_file})
   target_link_libraries(${target_name}
     PRIVATE
-      uav_gnc::common
+      uav_gnc::dynamics
       GTest::gtest_main
       uav_project_warnings
   )
@@ -27,3 +27,4 @@ endfunction()
 add_uav_test(test_smoke test_smoke.cpp)
 add_uav_test(test_quaternion test_quaternion.cpp)
 add_uav_test(test_rk4 test_rk4.cpp)
+add_uav_test(test_quadrotor_dynamics test_quadrotor_dynamics.cpp)

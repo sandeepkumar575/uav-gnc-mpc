@@ -40,3 +40,28 @@ $$k_1 = f(t, \mathbf{x}_n), \qquad k_2 = f\!\left(t + \tfrac{\Delta t}{2},\, \ma
 $$k_3 = f\!\left(t + \tfrac{\Delta t}{2},\, \mathbf{x}_n + \tfrac{\Delta t}{2} k_2\right), \qquad k_4 = f(t + \Delta t,\, \mathbf{x}_n + \Delta t\, k_3)$$
 
 $$\mathbf{x}_{n+1} = \mathbf{x}_n + \frac{\Delta t}{6}\left(k_1 + 2 k_2 + 2 k_3 + k_4\right)$$
+
+## 4. X-Configuration Rotor Allocation (FRD)
+
+Using the PX4 Quadrotor-X layout with arm length $L$ and $d = L / \sqrt{2}$:
+
+- Rotor 1 (Front-Right, $+d, +d$): CCW from above $\implies +k_Q \omega_1^2$ yaw reaction torque
+- Rotor 2 (Rear-Left, $-d, -d$): CCW from above $\implies +k_Q \omega_2^2$ yaw reaction torque
+- Rotor 3 (Front-Left, $+d, -d$): CW from above $\implies -k_Q \omega_3^2$ yaw reaction torque
+- Rotor 4 (Rear-Right, $-d, +d$): CW from above $\implies -k_Q \omega_4^2$ yaw reaction torque
+
+With $T_i = k_T \omega_i^2$ acting along $-z_b$ (upward):
+
+$$\begin{bmatrix} T \\ \tau_x \\ \tau_y \\ \tau_z \end{bmatrix} = \begin{bmatrix} k_T & k_T & k_T & k_T \\ -d k_T & +d k_T & +d k_T & -d k_T \\ +d k_T & -d k_T & +d k_T & -d k_T \\ +k_Q & +k_Q & -k_Q & -k_Q \end{bmatrix} \begin{bmatrix} \omega_1^2 \\ \omega_2^2 \\ \omega_3^2 \\ \omega_4^2 \end{bmatrix}$$
+
+## 5. 6-DOF Newton-Euler Equations of Motion
+
+$$\dot{\mathbf{p}}^n = \mathbf{v}^n, \qquad \dot{\mathbf{v}}^n = \begin{bmatrix} 0 \\ 0 \\ g \end{bmatrix} + \frac{1}{m}\, R(q_{nb}) \begin{bmatrix} 0 \\ 0 \\ -T \end{bmatrix} + \frac{1}{m}\,\mathbf{f}_{\text{ext}}^n$$
+
+$$\dot{\boldsymbol{\omega}}^b = J^{-1}\!\left(\boldsymbol{\tau}^b + \boldsymbol{\tau}_{\text{ext}}^b - \boldsymbol{\omega}^b \times (J \boldsymbol{\omega}^b)\right)$$
+
+Hover equilibrium occurs at $\omega_{\text{hover}} = \sqrt{mg / (4 k_T)}$.
+
+## 6. First-Order Motor Dynamics
+
+$$\dot{\omega}_{m,i} = \frac{1}{\tau_m}\left(\operatorname{clamp}(\omega_{\text{cmd},i},\, \omega_{\min},\, \omega_{\max}) - \omega_{m,i}\right)$$

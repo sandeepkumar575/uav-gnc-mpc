@@ -53,6 +53,20 @@ target_link_libraries(uav_common
     uav_project_warnings
 )
 
+# --- Dynamics module: uav_dynamics ---
+add_library(uav_dynamics
+  src/dynamics/motor_model.cpp
+  src/dynamics/quadrotor_model.cpp
+)
+add_library(uav_gnc::dynamics ALIAS uav_dynamics)
+
+target_link_libraries(uav_dynamics
+  PUBLIC
+    uav_gnc::common
+  PRIVATE
+    uav_project_warnings
+)
+
 # --- Unit tests ---
 if(UAV_GNC_BUILD_TESTS)
   enable_testing()
