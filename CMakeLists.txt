@@ -67,6 +67,30 @@ target_link_libraries(uav_dynamics
     uav_project_warnings
 )
 
+# --- Simulation module: uav_simulation ---
+add_library(uav_simulation
+  src/simulation/simulator.cpp
+)
+add_library(uav_gnc::simulation ALIAS uav_simulation)
+
+target_link_libraries(uav_simulation
+  PUBLIC
+    uav_gnc::dynamics
+  PRIVATE
+    uav_project_warnings
+)
+
+# --- Applications ---
+add_executable(run_open_loop_sim
+  apps/run_open_loop_sim.cpp
+)
+
+target_link_libraries(run_open_loop_sim
+  PRIVATE
+    uav_gnc::simulation
+    uav_project_warnings
+)
+
 # --- Unit tests ---
 if(UAV_GNC_BUILD_TESTS)
   enable_testing()
